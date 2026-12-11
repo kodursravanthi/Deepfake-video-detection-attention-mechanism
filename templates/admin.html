@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div>
+    <h2 class="glitch-text" style="color: var(--neon-pink);">ADMINISTRATOR CONSOLE</h2>
+    <div class="glass-box">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>USERNAME</th>
+                    <th>EMAIL</th>
+                    <th>ROLE</th>
+                    <th>ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>#{{ user.id }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        {% if user.is_admin %}
+                        <span style="color: var(--neon-pink); border: 1px solid var(--neon-pink); padding: 2px 8px; border-radius: 4px; font-size: 0.8rem;">ADMIN</span>
+                        {% else %}
+                        USER
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if not user.is_admin %}
+                        <a href="{{ url_for('delete_user', id=user.id) }}" class="btn-cyber btn-danger" style="padding: 5px 15px; font-size: 0.8rem;">
+                            <i class="fas fa-trash"></i> DELETE
+                        </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

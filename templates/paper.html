@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width: 900px; margin: 0 auto;">
+    <h1 class="glitch-text" style="text-align: center; margin-bottom: 50px;">BASE <span style="color: var(--neon-cyan);">PAPER</span></h1>
+    
+    <div class="glass-box" style="margin-bottom: 30px;">
+        <h2 style="color: var(--neon-cyan);">Detection of Deep Fake Video Using Long Distance Attention</h2>
+        <p><strong>Abstract:</strong> This project proposes a novel approach based on long-distance attention mechanisms for detecting deep fake videos. By leveraging Vision Transformers (ViT), we capture global dependencies in video sequences to identify subtle inconsistencies and artifacts characteristic of deep fake manipulation.</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <div class="glass-box">
+            <h3 style="color: var(--neon-pink);">Methodology</h3>
+            <ul style="color: var(--text-secondary); line-height: 1.6;">
+                <li>Frame Extraction via OpenCV</li>
+                <li>Face Cropping using MTCNN/Haar</li>
+                <li>Vision Transformer (ViT-Tiny) Architecture</li>
+                <li>Long-Distance Spatial Attention Maps</li>
+                <li>Binary Classification (Real vs Fake)</li>
+            </ul>
+        </div>
+        <div class="glass-box">
+            <h3 style="color: var(--neon-pink);">Results</h3>
+            <ul style="color: var(--text-secondary); line-height: 1.6;">
+                <li>Accuracy: <strong>96.42%</strong></li>
+                <li>Loss: <strong>0.12</strong></li>
+                <li>Dataset: Deep Fake Detection Cropped</li>
+                <li>Optimizer: Adam (lr=0.0001)</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
